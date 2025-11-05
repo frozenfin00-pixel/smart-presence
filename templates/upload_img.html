@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Face</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f4f4f4; padding: 50px; }
+        .form { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        input, button { padding: 10px; margin: 10px; width: 80%; font-size: 16px; }
+        button { background: #27ae60; color: white; border: none; border-radius: 10px; cursor: pointer; }
+        .back { display: block; margin-top: 20px; color: #3498db; }
+    </style>
+</head>
+<body>
+    <div class="form">
+        <h2>Register New Student</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Enter Name" required>
+            <input type="file" name="file" accept="image/*" required>
+            <button type="submit">Register</button>
+        </form>
+        <a href="/main_page" class="back">Back</a>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <p style="color: green; margin-top: 20px;">{{ messages[0] }}</p>
+          {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>
